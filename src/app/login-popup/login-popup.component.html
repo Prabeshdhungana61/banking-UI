@@ -1,0 +1,66 @@
+<div class="login-overlay" (click)="onOverlayClick($event)">
+  <div class="login-modal">
+    <button class="login-close" (click)="closeModal()">✕</button>
+    
+    <div class="login-header">
+      <h2>Sign On</h2>
+      <p>Access your Dhungana Financial account</p>
+    </div>
+
+    <form class="login-form" (ngSubmit)="signOn()">
+      <div class="form-group">
+        <label for="userId" class="form-label">User ID</label>
+        <input 
+          type="text" 
+          id="userId" 
+          class="form-input" 
+          [(ngModel)]="userId" 
+          name="userId"
+          placeholder="Enter your User ID"
+          required>
+      </div>
+
+      <div class="form-group">
+        <label for="password" class="form-label">Password</label>
+        <div class="password-wrapper">
+          <input 
+            [type]="showPassword ? 'text' : 'password'" 
+            id="password" 
+            class="form-input" 
+            [(ngModel)]="password" 
+            name="password"
+            placeholder="Enter your password"
+            required>
+          <button 
+            type="button" 
+            class="password-toggle" 
+            (click)="togglePasswordVisibility()">
+            {{ showPassword ? '🙈' : '👁️' }}
+          </button>
+        </div>
+      </div>
+
+      <div class="form-group checkbox">
+        <input 
+          type="checkbox" 
+          id="rememberMe" 
+          class="form-checkbox" 
+          [(ngModel)]="rememberMe" 
+          name="rememberMe">
+        <label for="rememberMe" class="checkbox-label">Remember me</label>
+      </div>
+
+      <button type="submit" class="btn-sign-on">Sign On</button>
+    </form>
+
+    <div class="login-footer">
+      <a href="#" class="link-forgot">Forgot your User ID?</a>
+      <span class="divider">•</span>
+      <a href="#" class="link-forgot">Forgot your password?</a>
+    </div>
+
+    <div class="login-support">
+      <p>First time signing on? <a href="#" class="link-enroll">Enroll now</a></p>
+    </div>
+  </div>
+</div>

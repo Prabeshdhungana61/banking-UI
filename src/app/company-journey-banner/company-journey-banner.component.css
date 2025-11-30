@@ -1,0 +1,131 @@
+.journey-banner {
+  width: 100%;
+  padding: 120px 20px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.journey-banner::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+              radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.banner-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  max-width: 700px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  align-items: center;
+}
+
+.banner-headline {
+  font-size: 56px;
+  font-weight: 800;
+  color: white;
+  margin: 0;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+}
+
+.banner-tagline {
+  font-size: 18px;
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0;
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+.banner-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 48px;
+  background-color: white;
+  color: #667eea;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  min-height: 56px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  margin-top: 8px;
+}
+
+.banner-cta:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+  background-color: rgba(255, 255, 255, 0.95);
+}
+
+.banner-cta:active {
+  transform: translateY(-1px);
+}
+
+/* Tablet Responsive */
+@media (max-width: 768px) {
+  .journey-banner {
+    padding: 80px 20px;
+  }
+
+  .banner-headline {
+    font-size: 40px;
+  }
+
+  .banner-tagline {
+    font-size: 16px;
+  }
+
+  .banner-cta {
+    padding: 14px 40px;
+    font-size: 15px;
+    min-height: 52px;
+  }
+
+  .banner-content {
+    gap: 20px;
+  }
+}
+
+/* Mobile Responsive */
+@media (max-width: 480px) {
+  .journey-banner {
+    padding: 60px 16px;
+  }
+
+  .banner-headline {
+    font-size: 32px;
+    line-height: 1.25;
+  }
+
+  .banner-tagline {
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .banner-cta {
+    width: 100%;
+    padding: 14px 20px;
+    font-size: 15px;
+  }
+
+  .banner-content {
+    gap: 16px;
+  }
+}

@@ -1,0 +1,11 @@
+<div class="side-nav">
+  <button 
+    class="nav-item" 
+    *ngFor="let item of menuItems"
+    [class.active]="activeItem === item.label.toLowerCase()"
+    (click)="selectItem(item.label)"
+    [title]="item.label">
+    <span class="nav-icon">{{ item.icon }}</span>
+    <span class="nav-label">{{ item.label }}</span>
+  </button>
+</div>

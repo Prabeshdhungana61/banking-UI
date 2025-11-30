@@ -1,0 +1,88 @@
+<section class="hero">
+  <div class="hero-top-nav">
+    <button (click)="openLogin()" class="btn-top-login">Log In to Your Account</button>
+  </div>
+  <div class="hero-container">
+    <div class="hero-content">
+      <div class="brand-logo">
+        <div class="brand-icon"></div>
+        <span class="brand-name">Dhungana</span>
+      </div>
+      <h1 class="hero-headline">Dhungana Financial<br>Group</h1>
+      <p class="hero-subtitle">Modern banking designed for the way you live today. Fast, secure, and always within reach.</p>
+      <div class="hero-buttons">
+        <button (click)="openExplore()" class="btn btn-primary">Explore Accounts</button>
+        <button (click)="openLearn()" class="btn btn-secondary">Learn More</button>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card-visual">
+        <svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="cardGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+              <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+            </linearGradient>
+          </defs>
+          <rect x="20" y="30" width="260" height="140" rx="12" fill="url(#cardGradient)" />
+          <circle cx="60" cy="60" r="8" fill="white" opacity="0.3" />
+          <text x="30" y="120" font-size="14" fill="white" font-family="Arial, sans-serif" font-weight="bold">CARD NUMBER</text>
+          <text x="30" y="145" font-size="12" fill="white" font-family="Arial, sans-serif" opacity="0.8">•••• •••• •••• 4242</text>
+          <text x="220" y="125" font-size="11" fill="white" font-family="Arial, sans-serif" opacity="0.7">VALID THRU</text>
+          <text x="220" y="145" font-size="12" fill="white" font-family="Arial, sans-serif">12/28</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Explore Accounts Modal -->
+<div *ngIf="isExploreOpen" class="modal-overlay" (click)="closeModals()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <button class="modal-close" (click)="closeModals()">✕</button>
+    <h2>Explore Our Accounts</h2>
+    <p>Choose from our range of flexible banking solutions designed to fit your lifestyle.</p>
+    <div class="modal-options">
+      <div class="option-card">
+        <h3>Savings Account</h3>
+        <p>Earn competitive rates while keeping your money accessible.</p>
+      </div>
+      <div class="option-card">
+        <h3>Checking Account</h3>
+        <p>Easy transactions with zero monthly fees and instant transfers.</p>
+      </div>
+      <div class="option-card">
+        <h3>Investment Accounts</h3>
+        <p>Grow your wealth with professionally managed portfolios.</p>
+      </div>
+    </div>
+    <button class="btn btn-primary" (click)="closeModals()">Start Now</button>
+  </div>
+</div>
+
+<!-- Learn More Modal -->
+<div *ngIf="isLearnOpen" class="modal-overlay" (click)="closeModals()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <button class="modal-close" (click)="closeModals()">✕</button>
+    <h2>About Dhungana Financial</h2>
+    <p>We're committed to making banking simple, secure, and accessible to everyone.</p>
+    <div class="about-info">
+      <div class="info-item">
+        <h3>🔒 Security First</h3>
+        <p>Your financial data is protected with industry-leading encryption.</p>
+      </div>
+      <div class="info-item">
+        <h3>📱 Mobile Ready</h3>
+        <p>Bank anywhere, anytime with our intuitive mobile app.</p>
+      </div>
+      <div class="info-item">
+        <h3>💬 24/7 Support</h3>
+        <p>Our team is always here to help you with any questions.</p>
+      </div>
+    </div>
+    <button class="btn btn-primary" (click)="closeModals()">Contact Us</button>
+  </div>
+</div>
+
+<!-- Login Popup Modal -->
+<app-login-popup *ngIf="isLoginOpen" (close)="closeLogin()"></app-login-popup>
